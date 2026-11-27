@@ -8,10 +8,40 @@
     <!-- Google Fonts for Luxury Aesthetic -->
     <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="hotel.svg">
+
+    <!-- Styles kept in this file for now (they can move into landingpage.css later) -->
+    <style>
+        /* No bullet dots beside the contact details or the social icons */
+        .contact-info, .social-links { list-style: none; }
+
+        /* Payment window */
+        .modal-box { background: #fff; color: #1e293b; width: calc(100% - 40px); max-width: 440px; margin: auto; border: none; border-radius: 10px; padding: 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .modal-box::backdrop { background: rgba(15, 23, 42, 0.75); }
+        .modal-box h2 { font-family: 'Playfair Display', serif; margin-bottom: 12px; }
+        .modal-close { position: absolute; top: 14px; right: 18px; background: none; border: none; font-size: 26px; cursor: pointer; color: #64748b; }
+        .summary-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px; margin-bottom: 18px; }
+        .summary-row { display: flex; justify-content: space-between; font-size: 14px; color: #475569; margin-bottom: 6px; }
+        .summary-total { display: flex; justify-content: space-between; border-top: 1px solid #cbd5e1; padding-top: 8px; margin-top: 8px; font-weight: bold; color: #0f172a; }
+        .demo-note { font-size: 13px; color: #475569; margin-bottom: 14px; }
+        .modal-group { margin-bottom: 14px; text-align: left; }
+        .modal-group label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; margin-bottom: 5px; }
+        .modal-group input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 15px; box-sizing: border-box; }
+        .modal-row { display: flex; gap: 12px; }
+        .modal-row .modal-group { flex: 1; }
+        .pay-error { color: #b91c1c; font-size: 14px; }
+        .pay-error:not(:empty) { margin-bottom: 12px; }
+        .modal-pay-btn { width: 100%; background: #1e293b; color: #fff; border: none; padding: 13px; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .modal-pay-btn:hover { background: #0f172a; }
+        .modal-pay-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .checkmark { width: 52px; height: 52px; background: #dcfce7; color: #16a34a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 14px; }
+        .ref-code { background: #f1f5f9; padding: 8px 14px; border-radius: 5px; font-family: monospace; font-weight: bold; display: inline-block; margin: 8px 0; }
+    </style>
 </head>
 <body>
 
-<!-- Header Navigation -->
+    <!-- Header Navigation -->
     <header class="navbar">
         <div class="logo">Grand Horizon</div>
         <nav>
@@ -25,127 +55,134 @@
         <a href="#booking" class="btn btn-primary">Book Now</a>
     </header>
 
-   <!-- Hero Section -->
-    <section id="home" class="hero-section">
-        <div class="hero-content">
-            <h1>Experience Pure Luxury</h1>
-            <p>Your sanctuary overlooking the pristine ocean waters.</p>
-            <a href="#rooms" class="btn btn-secondary">Explore Rooms</a>
-        </div>
-    </section>
+    <main>
 
-    <!-- Quick Booking Bar -->
-    <section id="booking" class="booking-bar">
-         <form class="booking-form" action="/bookings" method="post">
-            <div class="form-group">
-                <label for="checkin-date">Check-In</label>
-                <input id="checkin-date" name="checkin" type="date" required>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1>Experience Pure Luxury</h1>
+                <p>Your sanctuary overlooking the pristine ocean waters.</p>
+                <a href="#rooms" class="btn btn-secondary">Explore Rooms</a>
             </div>
-            <div class="form-group">
-                <label for="checkout-date">Check-Out</label>
-                <input id="checkout-date" name="checkout" type="date" required>
-            </div>
-            <div class="form-group">
-                <label for="guest-count">Guests</label>
-                <select id="guest-count" name="guests">
-                    <option value="1">1 Guest</option>
-                    <option value="2" selected>2 Guests</option>
-                    <option value="3+">3+ Guests</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="guest-name">Name</label>
-                <input id="guest-name" name="name" type="text" autocomplete="name" required>
-            </div>
-            <div class="form-group">
-                <label for="guest-email">Email</label>
-                <input id="guest-email" name="email" type="email" autocomplete="email" required>
-            </div>
-            <button type="submit" class="btn btn-primary">Request Booking</button>
-        </form>
-    </section>
+        </section>
 
-    <!-- Room Showcase Grid -->
-    <section id="rooms" class="rooms-section">
-        <h2>Our Luxury Accommodations</h2>
-        <div class="rooms-grid">
-            <div class="room-card">
-                <div class="room-img" style="background-image: url('images/deluxeroom.avif');"></div>
-                <div class="room-info">
-                    <h3>Deluxe Ocean Suite</h3>
-                    <p>Stunning coastal views with a private terrace and king bed.</p>
-                    <span class="price">$299 / night</span>
-       
+        <!-- Quick Booking Bar -->
+        <section id="booking" class="booking-bar">
+            <form class="booking-form" id="booking-form" action="/bookings" method="post">
+                <div class="form-group">
+                    <label for="room-select">Room</label>
+                    <select id="room-select" name="room">
+                        <option value="299" data-name="Deluxe Ocean Suite">Deluxe Ocean Suite ($299/nt)</option>
+                        <option value="599" data-name="Penthouse Sanctuary">Penthouse Sanctuary ($599/nt)</option>
+                        <option value="799" data-name="Presidential Suite">Presidential Suite ($799/nt)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="checkin-date">Check-In</label>
+                    <input id="checkin-date" name="checkin" type="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkout-date">Check-Out</label>
+                    <input id="checkout-date" name="checkout" type="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="guest-count">Guests</label>
+                    <select id="guest-count" name="guests">
+                        <option value="1">1 Guest</option>
+                        <option value="2" selected>2 Guests</option>
+                        <option value="3+">3+ Guests</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="guest-name">Name</label>
+                    <input id="guest-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="guest-email">Email</label>
+                    <input id="guest-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Request Booking</button>
+            </form>
+        </section>
+
+        <!-- Room Showcase Grid -->
+        <section id="rooms" class="rooms-section">
+            <h2>Our Luxury Accommodations</h2>
+            <div class="rooms-grid">
+                <div class="room-card">
+                    <div class="room-img" role="img" aria-label="Deluxe Ocean Suite" style="background-image: url('images/deluxeroom.avif');"></div>
+                    <div class="room-info">
+                        <h3>Deluxe Ocean Suite</h3>
+                        <p>Stunning coastal views with a private terrace and king bed.</p>
+                        <span class="price">$299 / night</span>
+                    </div>
+                </div>
+                <div class="room-card">
+                    <div class="room-img" role="img" aria-label="Penthouse Sanctuary" style="background-image: url('images/penthouse.jpg');"></div>
+                    <div class="room-info">
+                        <h3>Penthouse Sanctuary</h3>
+                        <p>Top-floor luxury featuring a private plunge pool and 24/7 butler service.</p>
+                        <span class="price">$599 / night</span>
+                    </div>
                 </div>
             </div>
-            <div class="room-card">
-                <div class="room-img" style="background-image: url('images/penthouse.jpg');"></div>
-                <div class="room-info">
-                    <h3>Penthouse Sanctuary</h3>
-                    <p>Top-floor luxury featuring a private plunge pool and 24/7 butler service.</p>
-                    <span class="price">$599 / night</span>
+        </section>
+        <section id="suites" class="rooms-section">
+            <h2>Our Luxury Accommodations</h2>
+            <div class="rooms-grid">
+                <div class="room-card">
+                    <div class="room-img" role="img" aria-label="Presidential Suite" style="background-image: url('images/presidentialsuite.jpg');"></div>
+                    <div class="room-info">
+                        <h3>Presidential Suite</h3>
+                        <p>Ultimate luxury with panoramic city views and personalized concierge service.</p>
+                        <span class="price">$799 / night</span>
+                    </div>
+                </div>
+                <div class="room-card">
+                    <div class="room-img" role="img" aria-label="Penthouse Sanctuary" style="background-image: url('images/penthouse.jpg');"></div>
+                    <div class="room-info">
+                        <h3>Penthouse Sanctuary</h3>
+                        <p>Top-floor luxury featuring a private plunge pool and 24/7 butler service.</p>
+                        <span class="price">$599 / night</span>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
-    <section id="suites" class="rooms-section">
-        <h2>Our Luxury Accommodations</h2>
-        <div class="rooms-grid">
-            <div class="room-card">
-                <div class="room-img" style="background-image: url('images/presidentialsuite.jpg');"></div>
-                <div class="room-info">
-                    <h3>Presidential Suite</h3>
-                    <p>Ultimate luxury with panoramic city views and personalized concierge service.</p>
-                    <span class="price">$799 / night</span>
+        </section>
+
+        <!-- Amenities Grid -->
+        <section id="amenities" class="amenities-section">
+            <h2>World-Class Amenities</h2>
+            <div class="amenities-grid">
+                <div class="amenity-card">
+                    <img src="images/spa.jpg" alt="Spa">
+                    <h3>Luxury Spa</h3>
+                    <p>Rejuvenate with our exclusive spa treatments and wellness programs.</p>
+                </div>
+                <div class="amenity-card">
+                    <img src="images/infinitypool.jpeg" alt="Infinity Pool">
+                    <h3>Infinity Pool</h3>
+                    <p>Relax in our rooftop infinity pool with breathtaking ocean views.</p>
+                </div>
+                <div class="amenity-card">
+                    <img src="images/gourmet.jpg" alt="Gourmet Dining">
+                    <h3>Gourmet Dining</h3>
+                    <p>Savor exquisite cuisine crafted by world-renowned chefs.</p>
                 </div>
             </div>
-            <div class="room-card">
-                <div class="room-img" style="background-image: url('images/penthouse.jpg');"></div>
-                <div class="room-info">
-                    <h3>Penthouse Sanctuary</h3>
-                    <p>Top-floor luxury featuring a private plunge pool and 24/7 butler service.</p>
-                    <span class="price">$599 / night</span>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Amenities Grid -->
-    <section id="amenities" class="amenities-section">
-        <h2>World-Class Amenities</h2>
-        <div class="amenities-grid">
-            <div class="amenity-card">
-                <img src="images/spa.jpg" alt="Spa">
-                <h3>Luxury Spa</h3>
-                <p>Rejuvenate with our exclusive spa treatments and wellness programs.</p>
-            </div>
-            <div class="amenity-card">
-                <img src="images/infinitypool.jpeg" alt="Infinity Pool">
-                <h3>Infinity Pool</h3>
-                <p>Relax in our rooftop infinity pool with breathtaking ocean views.</p>
-            </div>
-            <div class="amenity-card">
-                <img src="images/gourmet.jpg" alt="Gourmet Dining">
-                <h3>Gourmet Dining</h3>
-                <p>Savor exquisite cuisine crafted by world-renowned chefs.</p>
-            </div>
-        </div>
-    </section>
-
-<section id="contact" class="contact-section">
-        <h2>Contact Us</h2>
-        <p>For inquiries and reservations, please reach out to us:</p>
-</section>
-
-        <section class="contact-form">
+        <!-- Contact -->
+        <section id="contact" class="section_contact">
+            <h2>Contact Us</h2>
+            <p>For inquiries and reservations, please reach out to us:</p>
             <form>
                 <div class="form-group">
                     <label for="name">Name</label>
-                    <input type="text" id="name" name="name" required>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
                 </div>
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
                 </div>
                 <div class="form-group">
                     <label for="message">Message</label>
@@ -153,26 +190,212 @@
                 </div>
                 <button type="submit" class="btn btn-primary">Send Message</button>
             </form>
-        <ul class="contact-info">
-            <li>Email: <a href="mailto:info@grandhorizon.com">info@grandhorizon.com</a></li>
-            <li>Phone: +1 (555) 123-4567</li>
-            <li>Address: 123 Ocean Drive, Paradise City, PC 12345</li>
-        </ul>
-    </section>
+            <ul class="contact-info">
+                <li>Email: <a href="mailto:info@grandhorizon.com">info@grandhorizon.com</a></li>
+                <li>Phone: +1 (555) 123-4567</li>
+                <li>Address: 123 Ocean Drive, Paradise City, PC 12345</li>
+            </ul>
+        </section>
 
-<!--Footer-->
-<section footer class="footer">
-    <div class="footer-content">
-        <div class="footer-logo">Grand Horizon</div>
-        <p>&copy; 2026 Grand Horizon Hotel. All rights reserved.</p>
-        <ul class="social-links">
-            <li><a href="#"><img src="images/Facebook_Logo_Primary.png" alt="Facebook"></a></li>
-            <li><a href="#"><img src="images/logo-black.png" alt="X"></a></li>
-            <li><a href="#"><img src="images/Instagram_Glyph_Gradient.png" alt="Instagram"></a></li>
-        </ul>
+    </main>
 
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">Grand Horizon</div>
+            <p>&copy; 2026 Grand Horizon Hotel. All rights reserved.</p>
+            <ul class="social-links">
+                <li><a href="#"><img src="images/Facebook_Logo_Primary.png" alt="Facebook"></a></li>
+                <li><a href="#"><img src="images/logo-black.png" alt="X"></a></li>
+                <li><a href="#"><img src="images/Instagram_Glyph_Gradient.png" alt="Instagram"></a></li>
+            </ul>
+        </div>
+    </footer>
 
-    </div>
+    <!-- Payment window. A <dialog> is the browser's built-in pop-up: it traps the Tab key and closes on Escape. -->
+    <dialog id="payment-modal" class="modal-box" aria-labelledby="payment-title">
+        <button type="button" class="modal-close" id="close-modal" aria-label="Close">&times;</button>
+
+        <!-- Checkout View -->
+        <div id="checkout-view">
+            <h2 id="payment-title">Complete Reservation</h2>
+
+            <div class="summary-box">
+                <div class="summary-row"><span id="summary-room-label">Deluxe Ocean Suite (1 Night)</span><span id="summary-subtotal">$299.00</span></div>
+                <div class="summary-row"><span>Taxes &amp; Resort Fees (12%)</span><span id="summary-tax">$35.88</span></div>
+                <div class="summary-total"><span>Total Due</span><span id="summary-total">$334.88</span></div>
+            </div>
+
+            <p class="demo-note">Demo only: no payment is taken. Please do not enter a real card number.</p>
+
+            <form id="payment-form" autocomplete="off">
+                <div class="modal-group">
+                    <label for="card-name">Cardholder Name</label>
+                    <input type="text" id="card-name" placeholder="Jane Doe" required>
+                </div>
+
+                <div class="modal-group">
+                    <label for="card-number">Card Number</label>
+                    <input type="text" id="card-number" placeholder="0000 0000 0000 0000" inputmode="numeric" maxlength="19" pattern="(\d{4} ){3}\d{4}" title="16 digits" required>
+                </div>
+
+                <div class="modal-row">
+                    <div class="modal-group">
+                        <label for="card-expiry">Expiration</label>
+                        <input type="text" id="card-expiry" placeholder="MM/YY" inputmode="numeric" maxlength="5" pattern="(0[1-9]|1[0-2])/\d{2}" title="Month and year, like 08/27" required>
+                    </div>
+                    <div class="modal-group">
+                        <label for="card-cvc">CVC</label>
+                        <input type="text" id="card-cvc" placeholder="123" inputmode="numeric" maxlength="4" pattern="\d{3,4}" title="3 or 4 digits" required>
+                    </div>
+                </div>
+
+                <p class="pay-error" id="pay-error" role="alert"></p>
+
+                <button type="submit" id="pay-btn" class="modal-pay-btn">
+                    <span class="spinner" id="spinner"></span>
+                    <span id="btn-text">Confirm &amp; Pay $334.88</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Confirmation View -->
+        <div id="confirmation-view" style="text-align: center;" hidden>
+            <div class="checkmark">✓</div>
+            <h2>Reservation Confirmed</h2>
+            <p style="color: #475569; font-size: 14px;">Thank you, <strong id="guest-display">Guest</strong>. Your stay at Grand Horizon is booked.</p>
+            <div class="ref-code" id="booking-ref">GH-849201</div>
+            <p style="color: #64748b; font-size: 13px;">A simulated confirmation was sent to <span id="email-display"></span>.</p>
+            <button type="button" id="done-btn" class="modal-pay-btn" style="margin-top: 16px;">Return to Hotel</button>
+        </div>
+    </dialog>
+
+    <script>
+        const bookingForm = document.getElementById('booking-form');
+        const checkinInput = document.getElementById('checkin-date');
+        const checkoutInput = document.getElementById('checkout-date');
+        const modal = document.getElementById('payment-modal');
+        const checkoutView = document.getElementById('checkout-view');
+        const confirmationView = document.getElementById('confirmation-view');
+        const paymentForm = document.getElementById('payment-form');
+        const payBtn = document.getElementById('pay-btn');
+        const spinner = document.getElementById('spinner');
+        const btnText = document.getElementById('btn-text');
+        const payError = document.getElementById('pay-error');
+        const doneBtn = document.getElementById('done-btn');
+        let payLabel = '';   // the pay button's words, for example "Confirm & Pay $334.88"
+
+        // The same two date rules backend.js checks, so a wrong date is caught before the payment window opens.
+        // Rule 1: check-in can't be in the past. Today is written like 2026-11-14.
+        checkinInput.min = new Date().toLocaleDateString('sv-SE');
+
+        // Rule 2: check-out must be after check-in. An empty message means "this field is fine".
+        function checkDates() {
+            const reversed = checkinInput.value !== '' && checkoutInput.value !== '' && checkoutInput.value <= checkinInput.value;
+            checkoutInput.setCustomValidity(reversed ? 'Check-out must be after check-in.' : '');
+        }
+        checkinInput.addEventListener('input', checkDates);
+        checkoutInput.addEventListener('input', checkDates);
+
+        // "Request Booking" clicked: work out the price and open the payment window
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const roomSelect = document.getElementById('room-select');
+            const rate = parseFloat(roomSelect.value);
+            const roomName = roomSelect.options[roomSelect.selectedIndex].dataset.name;
+
+            const checkin = new Date(checkinInput.value);
+            const checkout = new Date(checkoutInput.value);
+            const diffDays = Math.round((checkout - checkin) / (1000 * 60 * 60 * 24));
+
+            const subtotal = rate * diffDays;
+            const tax = subtotal * 0.12;
+            const total = subtotal + tax;
+            payLabel = `Confirm & Pay $${total.toFixed(2)}`;
+
+            document.getElementById('summary-room-label').textContent = `${roomName} (${diffDays} Night${diffDays > 1 ? 's' : ''})`;
+            document.getElementById('summary-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('summary-tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('summary-total').textContent = `$${total.toFixed(2)}`;
+            btnText.textContent = payLabel;
+
+            // Pre-fill cardholder name and confirmation email from booking bar
+            document.getElementById('card-name').value = document.getElementById('guest-name').value;
+            document.getElementById('email-display').textContent = document.getElementById('guest-email').value;
+
+            // Show the checkout view, open the window, and put the cursor in the first empty field
+            payError.textContent = '';
+            checkoutView.hidden = false;
+            confirmationView.hidden = true;
+            modal.showModal();
+            document.getElementById('card-number').focus();
+        });
+
+        // Close buttons (the Escape key also closes a <dialog>)
+        document.getElementById('close-modal').addEventListener('click', () => modal.close());
+        doneBtn.addEventListener('click', () => modal.close());
+
+        // Every time the window closes: forget the card details. After a confirmed booking, clear the booking bar too.
+        modal.addEventListener('close', () => {
+            paymentForm.reset();
+            if (!confirmationView.hidden) bookingForm.reset();
+        });
+
+        // Auto-format card inputs
+        document.getElementById('card-number').addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
+        });
+        document.getElementById('card-expiry').addEventListener('input', (e) => {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2, 4);
+            e.target.value = v;
+        });
+        document.getElementById('card-cvc').addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        // "Confirm & Pay" clicked: pretend to charge the card (2 seconds), then send the booking to backend.js
+        paymentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Copy the booking bar's fields now, packed the same way a normal form post sends them.
+            // The card fields are in a different form and have no name, so they are never sent.
+            const booking = new URLSearchParams(new FormData(bookingForm));
+            const guest = document.getElementById('card-name').value;
+
+            payBtn.disabled = true;
+            spinner.style.display = 'inline-block';
+            btnText.textContent = 'Processing...';
+            payError.textContent = '';
+
+            setTimeout(async () => {
+                // POST /bookings: backend.js checks it, saves it, and answers by sending us on to thanks.html
+                let saved = false;
+                try {
+                    const response = await fetch(bookingForm.action, { method: 'POST', body: booking });
+                    saved = response.ok;
+                } catch {
+                    // No server answered (for example, the page was opened as a file). saved stays false.
+                }
+
+                payBtn.disabled = false;
+                spinner.style.display = 'none';
+                btnText.textContent = payLabel;
+                if (!modal.open) modal.showModal();   // closed while waiting? open it again so the result is seen
+
+                if (saved) {
+                    document.getElementById('guest-display').textContent = guest;
+                    document.getElementById('booking-ref').textContent = 'GH-' + Math.floor(100000 + Math.random() * 900000);
+                    checkoutView.hidden = true;
+                    confirmationView.hidden = false;
+                    doneBtn.focus();
+                } else {
+                    payError.textContent = 'Your booking could not be saved. Close this window, check your details, and try again.';
+                }
+            }, 2000);
+        });
+    </script>
 
 </body>
 </html>
