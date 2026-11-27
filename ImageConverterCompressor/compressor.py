@@ -1,85 +1,69 @@
-"""Convert image files to compressed WebP format."""
-
 import os
-
-try:
-    from PIL import Image  # type: ignore[import-not-found]
-except ImportError as exc:
-    raise RuntimeError(
-        "Pillow is required. Install it with: pip install pillow"
-    ) from exc
+from PIL import Image
 
 
-def convert_to_webp(source_path, target_quality=80):
+def compress_image(input_path, output_path, max_width=1920, quality=80):
     """
-    Converts a single image to .webp format with compression.
+    Compresses an individual image.
+    - Scales down resolution if it exceeds max_width.
+    - Converts PNG to WebP/JPEG if requested (retains RGBA as WebP).
+    - Reduces file size using quality optimization.
     """
-    if not os.path.exists(source_path):
-        print(f"Error: File not found at {source_path}")
-        return
-
-    # Separate the file extension from the base path
-    base_path, _ = os.path.splitext(source_path)
-    output_path = f"{base_path}.webp"
-
     try:
-        with Image.open(source_path) as img:
-            # Convert RGBA (PNG with transparency) to RGB if saving to a format that requires it.
-            # WebP supports transparency, but if the source is CMYK, it needs conversion.
-            if img.mode in ("CMYK", "P"):
-                img = img.convert("RGB")
+        with Image.open(input_path) as img:
+            # 1. (Optional) Resize if image is excessively large for the web
+            if img.width > max_width:
+                aspect_ratio = img.height / img.width
+                new_height = int(max_width * aspect_ratio)
+                img = img.resize((max_width, new_height), Image.Resampling.LANCZOS)
 
-            # Save as WebP with the specified quality reduction
-            img.save(output_path, "WEBP", quality=target_quality)
+            # 2. Handle transparency if saving as JPEG (JPEG doesn't support alpha channels)
+            if img.mode in ("RGBA", "LA") and output_path.lower().endswith(
+                (".jpg", ".jpeg")
+            ):
+                background = Image.new("RGB", img.size, (255, 255, 255))
+                background.paste(img, mask=img.split()[-1])
+                img = background
 
-            # Calculate file size savings
-            original_size = os.path.getsize(source_path) / 1024
-            new_size = os.path.getsize(output_path) / 1024
-            savings = ((original_size - new_size) / original_size) * 100
+            # 3. Save with compression options
+            # 'optimize=True' forces the encoder to scan for extra size reductions
+            img.save(output_path, quality=quality, optimize=True)
+            print(f"✅ Successfully compressed: {output_path}")
 
-            print(f"✓ Converted: {os.path.basename(source_path)}")
-            print(
-                f"  Size: {original_size:.1f}KB → {new_size:.1f}KB ({savings:.1f}% smaller)\n"
-            )
-
-    except (OSError, ValueError) as e:
-        print(f"✗ Failed to convert {os.path.basename(source_path)}: {e}")
+    except Exception as e:
+        print(f"❌ Failed to process {input_path}. Error: {e}")
 
 
-def bulk_convert_folder(folder_path, target_quality=80):
+def bulk_compress_folder(input_folder, output_folder, target_format="webp", quality=75):
     """
-    Finds all JPG, JPEG, and PNG images in a folder and converts them to .webp.
+    Scans a folder for images and compresses all of them into a new folder.
     """
-    valid_extensions = (".jpg", ".jpeg", ".png")
+    if not os.path.exists(output_folder):
+        os.makedirs(output_folder)
 
-    if not os.path.isdir(folder_path):
-        print(f"Error: Folder not found at {folder_path}")
-        return
+    supported_extensions = (".jpg", ".jpeg", ".png", ".bmp", ".tiff")
 
-    print(f"Starting bulk conversion in: {folder_path}\n" + "=" * 40)
+    for filename in os.listdir(input_folder):
+        if filename.lower().endswith(supported_extensions):
+            input_path = os.path.join(input_folder, filename)
 
-    for filename in os.listdir(folder_path):
-        if filename.lower().endswith(valid_extensions):
-            full_path = os.path.join(folder_path, filename)
-            convert_to_webp(full_path, target_quality)
+            # Change file extension to target format
+            name_without_ext = os.path.splitext(filename)[0]
+            output_filename = f"{name_without_ext}.{target_format.lower()}"
+            output_path = os.path.join(output_folder, output_filename)
 
-    print("=" * 40 + "\nBulk conversion complete!")
+            compress_image(input_path, output_path, quality=quality)
 
 
-# --- HOW TO USE IT ---
+# --- Example Usage ---
 if __name__ == "__main__":
-    # Example 1: Convert a single image
-    # convert_to_webp("coffee_shop_hero.jpg", target_quality=80)
+    # Example 1: Compress a single image
+    # compress_image("large_photo.png", "compressed_photo.jpg", quality=80)
 
-    # Example 2: Bulk convert a folder (e.g., your template's images folder)
-    # Replace "images" with the actual path to your folder
-    IMAGES_FOLDER = "./images"
+    # Example 2: Bulk compress an entire directory into modern webp format
+    source_dir = "./raw_images"
+    destination_dir = "./optimized_images"
 
-    # Create a dummy folder and run if you want to test it
-    if os.path.exists(IMAGES_FOLDER):
-        bulk_convert_folder(IMAGES_FOLDER, target_quality=80)
-    else:
-        print(
-            "Please update the 'IMAGES_FOLDER' path or create a folder named "
-            f"'{IMAGES_FOLDER}' to test bulk conversion."
-        )
+    print("Starting bulk compression...")
+    bulk_compress_folder(source_dir, destination_dir, target_format="webp", quality=75)
+    print("Done!")

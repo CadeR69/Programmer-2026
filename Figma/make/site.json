@@ -1,0 +1,10 @@
+{
+  "description": "Manage workflows and AI tools from one dashboard, helping teams automate tasks, monitor progress, and keep operations organized.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
