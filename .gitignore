@@ -43,5 +43,6 @@ node_modules/
 Minecraft-Hub/
 coding notes/
 
-# ── Hotel website — runtime booking database (guest names/emails), recreated on server start
-hotelwebsite/bookings.db
+# ── Databases — hotelwebsite/bookings.db holds guest names/emails ─────────
+*.db
+*.db-journal
