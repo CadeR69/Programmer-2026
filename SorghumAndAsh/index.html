@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sorghum &amp; Ash | Wood-fired tasting menu in Paducah, Kentucky</title>
+    <meta
+      name="description"
+      content="A demo restaurant site. Sorghum &amp; Ash is a fictional 24-seat restaurant in Paducah, Kentucky, cooking one eight-course tasting menu over a white-oak fire."
+    />
+    <link rel="canonical" href="https://cader69.github.io/Programmer-2026/SorghumAndAsh/" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#161513" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sorghum &amp; Ash" />
+    <meta property="og:title" content="Sorghum &amp; Ash: eight courses cooked over white oak" />
+    <meta
+      property="og:description"
+      content="A demo restaurant site for a fictional wood-fired tasting menu in Paducah, Kentucky."
+    />
+    <meta property="og:url" content="https://cader69.github.io/Programmer-2026/SorghumAndAsh/" />
+    <meta property="og:image" content="https://cader69.github.io/Programmer-2026/SorghumAndAsh/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Sorghum &amp; Ash wordmark beside a hearth fire drawn in letters" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <p class="demo-note">
+        Demo site: Sorghum &amp; Ash is a fictional restaurant, and nothing here books a real table
+      </p>
+      <div class="wrap header-row">
+        <a class="wordmark" href="./">Sorghum <span class="amp">&amp;</span> Ash</a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#story">Story</a></li>
+            <li><a href="#visit">Visit</a></li>
+          </ul>
+        </nav>
+        <a class="button button-secondary button-small header-cta" href="#reserve">Reserve</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">Eight courses, cooked over white oak</h1>
+            <p class="hero-sub">
+              Twenty-four seats in Paducah, Kentucky, and one tasting menu built around a wood fire.
+              Wednesday to Saturday, with seatings at 5:30 and 8:30&nbsp;pm.
+            </p>
+            <div class="actions">
+              <a class="button button-primary" href="#reserve">Request a table</a>
+              <a class="button button-secondary" href="#menu">See the menu</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <canvas
+              id="hearth"
+              role="img"
+              aria-label="The hearth fire, drawn in letters from the winter menu"
+            ></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="section" aria-labelledby="menu-title">
+        <div class="wrap">
+          <div class="section-head menu-head">
+            <h2 id="menu-title">The winter menu</h2>
+            <p>
+              One menu for the whole room, served in the order below. It turns with the season, and
+              this one runs from December to February.
+            </p>
+          </div>
+
+          <div class="menu-card">
+            <div class="menu-card-head">
+              <p class="menu-card-name">Sorghum <span class="amp">&amp;</span> Ash</p>
+              <p class="menu-card-season">Tasting menu, winter 2026–27</p>
+            </div>
+            <ol class="courses">
+              <li class="course">
+                <h3 class="course-name">Benedictine on a beaten biscuit</h3>
+                <p class="course-desc">
+                  Cucumber and sweet onion folded into cream cheese, on a biscuit beaten by hand
+                </p>
+                <p class="fire-note">Hearth oven · 14 minutes</p>
+              </li>
+              <li class="course">
+                <h3 class="course-name">Smoked trout</h3>
+                <p class="course-desc">
+                  Kentucky trout cold-smoked over white oak, with buttermilk, dill and pickled shallot
+                </p>
+                <p class="fire-note">Cold smoke · 3 hours</p>
+              </li>
+              <li class="course">
+                <h3 class="course-name">Sweet potato from the coals</h3>
+                <p class="course-desc">Roasted until the skin chars, with black walnut and sorghum butter</p>
+                <p class="fire-note">In the embers · 50 minutes</p>
+              </li>
+              <li class="course">
+                <h3 class="course-name">Hen of the woods</h3>
+                <p class="course-desc">Wild maitake seared hard, in a country ham broth with charred leeks</p>
+                <p class="fire-note">Over open flame · 4 minutes</p>
+              </li>
+              <li class="course">
+                <h3 class="course-name">Ohio River catfish</h3>
+                <p class="course-desc">Brown butter, pickled green tomato and benne seed</p>
+                <p class="fire-note">On the grill · 7 minutes</p>
+              </li>
+              <li class="course">
+                <h3 class="course-name">Quail and persimmon</h3>
+                <p class="course-desc">Spit-roasted quail with wild persimmon and a bourbon jus</p>
+                <p class="fire-note">On the spit · 25 minutes</p>
+              </li>
+              <li class="course">
+                <h3 class="course-name">Dry-aged strip loin</h3>
+                <p class="course-desc">Forty days on the bone, with an onion roasted whole in the ash</p>
+                <p class="fire-note">Over coals · 18 minutes</p>
+              </li>
+              <li class="course">
+                <h3 class="course-name">Pawpaw custard</h3>
+                <p class="course-desc">
+                  Pawpaw picked in September and frozen for winter, with a burnt sorghum tuile
+                </p>
+                <p class="fire-note">On the coals · 2 minutes</p>
+              </li>
+            </ol>
+            <dl class="prices">
+              <div>
+                <dt>Tasting menu</dt>
+                <dd>$145</dd>
+              </div>
+              <div>
+                <dt>Wine pairing</dt>
+                <dd>$85</dd>
+              </div>
+              <div>
+                <dt>Zero-proof pairing</dt>
+                <dd>$55</dd>
+              </div>
+            </dl>
+            <p class="prices-note">Per guest, before tax and gratuity</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="story" class="section" aria-labelledby="story-title">
+        <div class="wrap split">
+          <h2 id="story-title">One fire and no gas line</h2>
+          <div class="split-body">
+            <p>
+              The kitchen has a single hearth and no gas line. We light it at noon with white oak and
+              staves from spent bourbon barrels, and every course meets it: some for a few minutes over
+              open flame, some for hours in cold smoke, a few buried in the coals.
+            </p>
+            <p>
+              The name is the two things we never run out of. Sorghum syrup comes from a family mill an
+              hour east of town. Ash comes from the hearth, where it roasts onions, cures egg yolks and
+              goes back into the kitchen garden each spring.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Seats</dt>
+                <dd>24</dd>
+              </div>
+              <div>
+                <dt>Courses</dt>
+                <dd>8</dd>
+              </div>
+              <div>
+                <dt>Seatings a night</dt>
+                <dd>2</dd>
+              </div>
+              <div>
+                <dt>Gas burners</dt>
+                <dd>0</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="visit" class="section" aria-labelledby="visit-title">
+        <div class="wrap split">
+          <h2 id="visit-title">Plan your evening</h2>
+          <dl class="details split-body">
+            <div>
+              <dt>Hours</dt>
+              <dd>
+                Wednesday to Saturday. Seatings at 5:30 and 8:30&nbsp;pm, and dinner takes about three
+                hours.
+              </dd>
+            </div>
+            <div>
+              <dt>Where</dt>
+              <dd>
+                Downtown Paducah, Kentucky. The street address and parking notes come with your
+                confirmation.
+              </dd>
+            </div>
+            <div>
+              <dt>Dietary needs</dt>
+              <dd>
+                Tell us about allergies and diets when you book. With 48 hours’ notice we cook around
+                most of them, and a vegetarian menu is always possible.
+              </dd>
+            </div>
+            <div>
+              <dt>Access</dt>
+              <dd>Step-free from the street, with an accessible restroom and tables that fit a wheelchair.</dd>
+            </div>
+            <div>
+              <dt>Dress</dt>
+              <dd>Come as you are. Most guests dress for an evening out.</dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd>
+                <a class="tel" href="tel:+12705550148">(270) 555-0148</a>, Wednesday to Saturday from 1
+                to 5&nbsp;pm<br />
+                <a href="mailto:reservations@sorghumandash.example">reservations@<wbr />sorghumandash.example</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="reserve" class="section" aria-labelledby="reserve-title">
+        <div class="wrap split">
+          <div class="reserve-intro">
+            <h2 id="reserve-title">Request a table</h2>
+            <p>
+              Requests open 60 days ahead for parties of one to six. We reply by email within a day, and
+              the table is yours once we confirm.
+            </p>
+            <p>
+              For tonight, or for seven or more, call
+              <a class="tel" href="tel:+12705550148">(270) 555-0148</a>
+            </p>
+            <p class="demo-form-note">This is a demo: the form checks your details and sends nothing</p>
+          </div>
+
+          <div class="split-body">
+            <form id="reserve-form" class="reserve-form" method="post" novalidate hidden>
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" />
+                <p class="field-error" id="name-error"></p>
+              </div>
+
+              <div class="field">
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  aria-describedby="email-error"
+                />
+                <p class="field-error" id="email-error"></p>
+              </div>
+
+              <div class="field">
+                <label for="phone">Phone <span class="optional">(optional)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" />
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="date">Date</label>
+                  <input id="date" name="date" type="date" aria-describedby="date-hint date-error" />
+                  <p class="field-hint" id="date-hint">Wednesday to Saturday, up to 60 days ahead</p>
+                  <p class="field-error" id="date-error"></p>
+                </div>
+                <div class="field">
+                  <label for="guests">Guests</label>
+                  <select id="guests" name="guests">
+                    <option value="1">1 guest</option>
+                    <option value="2" selected>2 guests</option>
+                    <option value="3">3 guests</option>
+                    <option value="4">4 guests</option>
+                    <option value="5">5 guests</option>
+                    <option value="6">6 guests</option>
+                  </select>
+                </div>
+              </div>
+
+              <fieldset class="field seating" aria-describedby="seating-error">
+                <legend>Seating</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="seating" value="5:30 pm" /> 5:30 pm</label>
+                  <label class="choice"><input type="radio" name="seating" value="8:30 pm" /> 8:30 pm</label>
+                </div>
+                <p class="field-error" id="seating-error"></p>
+              </fieldset>
+
+              <div class="field">
+                <label for="notes">Allergies, diets or an occasion <span class="optional">(optional)</span></label>
+                <textarea id="notes" name="notes" rows="3" maxlength="500"></textarea>
+              </div>
+
+              <button class="button button-primary" type="submit">Send request</button>
+              <p class="form-status" id="form-status" role="status"></p>
+            </form>
+            <noscript>
+              <p class="noscript-note">
+                The request form needs JavaScript. Call
+                <a class="tel" href="tel:+12705550148">(270) 555-0148</a> Wednesday to Saturday from 1 to
+                5&nbsp;pm, or email
+                <a href="mailto:reservations@sorghumandash.example">reservations@<wbr />sorghumandash.example</a>.
+              </p>
+            </noscript>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <p class="wordmark">Sorghum <span class="amp">&amp;</span> Ash</p>
+        <p class="footer-note">
+          Demo site. Sorghum &amp; Ash is a fictional restaurant: the phone number and email address are
+          placeholders, and nothing here takes a real booking.
+        </p>
+        <nav aria-label="Legal">
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

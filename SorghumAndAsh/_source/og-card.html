@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- Source for ../og-image.jpg (1200 x 630). Regenerate it with:
+     node SorghumAndAsh/_source/check.mjs --render -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sorghum &amp; Ash social card source</title>
+    <style>
+      @font-face {
+        font-family: "Cormorant Garamond";
+        src: url("../fonts/cormorant-garamond.woff2") format("woff2");
+        font-weight: 300 700;
+      }
+      @font-face {
+        font-family: Inter;
+        src: url("../fonts/inter.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        display: grid;
+        grid-template-columns: 1fr 480px;
+        background: #161513;
+        color: #efe9de;
+        font-family: Inter, sans-serif;
+      }
+      .copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 88px 72px 64px;
+      }
+      .name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 88px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+      .amp {
+        color: #e08a4f;
+      }
+      .line {
+        margin-top: 28px;
+        color: #aaa398;
+        font-size: 30px;
+        line-height: 40px;
+      }
+      .meta {
+        color: #8a847a;
+        font-size: 20px;
+        line-height: 28px;
+      }
+      canvas {
+        display: block;
+        width: 480px;
+        height: 630px;
+      }
+    </style>
+    <script src="../script.js" defer></script>
+  </head>
+  <body>
+    <div class="copy">
+      <div>
+        <p class="name">Sorghum <span class="amp">&amp;</span> Ash</p>
+        <p class="line">Eight courses, cooked over white oak</p>
+      </div>
+      <p class="meta">Paducah, Kentucky · A demo site for a fictional restaurant</p>
+    </div>
+    <canvas id="hearth"></canvas>
+  </body>
+</html>
