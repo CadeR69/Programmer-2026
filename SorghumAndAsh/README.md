@@ -8,10 +8,10 @@ Nothing here is a real business. The phone number sits in the 555-0100 to 555-01
 range set aside for fiction, the email addresses use the reserved `.example` domain,
 and the reservation form checks what you type and sends nothing. Every page says so.
 
-Live, once it is pushed: https://cader69.github.io/Programmer-2026/SorghumAndAsh/
+Live: https://cader69.github.io/Programmer-2026/SorghumAndAsh/
 
-Before it goes live, read [LAUNCH-CHECKLIST.md](LAUNCH-CHECKLIST.md). One item needs a
-decision (analytics), and three checks can only run on the live URL.
+[LAUNCH-CHECKLIST.md](LAUNCH-CHECKLIST.md) has the pre-launch checklist and its results.
+One item needs a decision (analytics), and three checks can only run on the live URL.
 
 ## Files
 
@@ -25,7 +25,8 @@ fonts/               Cormorant Garamond and Inter, self-hosted, with their licen
 favicon.svg  apple-touch-icon.png  og-image.jpg  sitemap.xml
 README.md            this file
 LAUNCH-CHECKLIST.md  the pre-launch checklist and its results
-_source/             not published: the checks, linter settings, the social card's source
+_source/             not published: the checks, the video recorder, linter settings and
+                     the social card's source
 _egm/                not published: the EGM Lite plan and review notes for this build
 ```
 
@@ -50,6 +51,19 @@ contrast, every page at 320, 375 and 1440 px with axe, 200% text at five widths,
 motion, the form in three time zones and in summer time, the form with JavaScript off,
 the keyboard order and focus rings, and the page weight. It exits non-zero if anything
 fails.
+
+## Make a phone video
+
+```bash
+node SorghumAndAsh/_source/record.mjs ~/Videos/SorghumAndAsh-instagram.mp4
+```
+
+It plays the home page in Chrome at phone size and records it for Instagram Reels: 34
+seconds at 1080 × 1920 and 30 fps, from the headline to the fire, the menu, the story and
+a filled-in reservation, with a silent audio track to put music over. The page runs on a
+frozen clock that moves one frame at a time, so every frame is evenly timed. It needs
+ffmpeg as well. Pass `--dry-run` in place of the file name to run the steps without
+making a video.
 
 ## Design
 

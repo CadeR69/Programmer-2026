@@ -10,8 +10,8 @@ tools, no new dependencies.
 `claude/marketplace-heydamir-unslop-1d2833`; the working tree was clean before
 this task. Everything this task adds lives in `SorghumAndAsh/`.
 
-**Spec review status:** Goldfish spec review returned 10 findings (4 P1,
-5 P2, 1 P3). Triage: 10 FIX, 1 CONTEST. The fixes are folded into the targets
+**Spec review status:** Goldfish spec review returned 11 findings (4 P1,
+6 P2, 1 P3). Triage: 10 FIX, 1 CONTEST. The fixes are folded into the targets
 and test plan below; the CONTEST rationale is recorded at the end.
 
 **Exec status (2026-11-28):** every change target is done and
