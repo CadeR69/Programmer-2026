@@ -1,0 +1,16 @@
+{% extends "campus/base.html" %}
+{% block title %}Feedback{% endblock %}
+{% block content %}
+<h1>Feedback</h1>
+{% for item, form in items %}
+  <article class="card">
+    <h2 class="small-heading">{{ item.user }} <span class="muted">({{ item.user.get_role_display }}) · {{ item.created|date:"M j, Y" }}</span></h2>
+    <p>{{ item.message|linebreaksbr }}</p>
+    <form method="post" action="{% url 'reply_feedback' item.pk %}">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <button type="submit">{% if item.reply %}Update reply{% else %}Send reply{% endif %}</button>
+    </form>
+  </article>
+{% empty %}<p>No feedback yet.</p>{% endfor %}
+{% endblock %}

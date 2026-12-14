@@ -1,0 +1,35 @@
+{% extends "campus/base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<h1>Admin dashboard</h1>
+<ul class="stats">
+  <li><a href="{% url 'people' %}"><strong>{{ teacher_count }}</strong> teachers</a></li>
+  <li><a href="{% url 'people' %}"><strong>{{ student_count }}</strong> students</a></li>
+  <li><a href="{% url 'courses' %}"><strong>{{ course_count }}</strong> courses</a></li>
+  <li><a href="{% url 'courses' %}"><strong>{{ subject_count }}</strong> subjects</a></li>
+  <li><a href="{% url 'review_leave' %}"><strong>{{ pending_leave }}</strong> leave requests waiting</a></li>
+  <li><a href="{% url 'review_feedback' %}"><strong>{{ open_feedback }}</strong> feedback without a reply</a></li>
+</ul>
+{% include "campus/_at_risk.html" %}
+
+<section class="card" aria-labelledby="report-heading">
+  <h2 id="report-heading">Grade report by subject</h2>
+  {% if subject_report %}
+  <table>
+    <thead><tr><th scope="col">Course</th><th scope="col">Subject</th><th scope="col">Teacher</th><th scope="col">Credits</th><th scope="col">Graded</th><th scope="col">Average score</th></tr></thead>
+    <tbody>
+    {% for subject in subject_report %}
+      <tr>
+        <td>{{ subject.course }}</td>
+        <td>{{ subject.name }}</td>
+        <td>{{ subject.teacher|default:"None yet" }}</td>
+        <td>{{ subject.credits }}</td>
+        <td>{{ subject.graded }}</td>
+        <td>{% if subject.average is not None %}{{ subject.average|floatformat:1 }}{% else %}–{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p>No subjects yet.</p>{% endif %}
+</section>
+{% endblock %}

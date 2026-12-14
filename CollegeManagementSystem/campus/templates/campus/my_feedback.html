@@ -1,0 +1,26 @@
+{% extends "campus/base.html" %}
+{% block title %}Feedback{% endblock %}
+{% block content %}
+<h1>Feedback</h1>
+<div class="columns">
+  <section class="card">
+    <h2>Send feedback to the admin</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <button type="submit">Send</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>What you've sent</h2>
+    {% for item in items %}
+      <article class="feedback-item">
+        <p>{{ item.message|linebreaksbr }}</p>
+        <p class="muted">Sent {{ item.created|date:"M j, Y" }}</p>
+        {% if item.reply %}<p class="reply"><strong>Reply:</strong> {{ item.reply|linebreaksbr }}</p>
+        {% else %}<p class="muted">No reply yet.</p>{% endif %}
+      </article>
+    {% empty %}<p>You haven't sent any feedback yet.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "campus/base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<h1>Courses and subjects</h1>
+<div class="columns">
+  <section class="card" aria-labelledby="list-heading">
+    <h2 id="list-heading">All courses</h2>
+    {% for course in courses %}
+      <h3>{{ course.name }}</h3>
+      <ul>
+        {% for subject in course.subjects.all %}
+          <li>{{ subject.name }} <span class="muted">· {{ subject.credits }} credits · {{ subject.teacher|default:"No teacher yet" }}</span></li>
+        {% empty %}<li class="muted">No subjects yet.</li>{% endfor %}
+      </ul>
+    {% empty %}<p>No courses yet. Add one to get started.</p>{% endfor %}
+  </section>
+  <section class="card">
+    <h2>Add a course</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ course_form.as_div }}
+      <button type="submit" name="add_course">Add course</button>
+    </form>
+    <h2>Add a subject</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ subject_form.as_div }}
+      <button type="submit" name="add_subject">Add subject</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

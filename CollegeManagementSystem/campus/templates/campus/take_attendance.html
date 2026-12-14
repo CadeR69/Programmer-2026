@@ -1,0 +1,27 @@
+{% extends "campus/base.html" %}
+{% block title %}Attendance · {{ subject.name }}{% endblock %}
+{% block content %}
+<h1>Attendance for {{ subject.name }}</h1>
+<form method="get" class="inline">
+  <label for="pick-date">Date</label>
+  <input type="date" id="pick-date" name="date" value="{{ day|date:'Y-m-d' }}">
+  <button type="submit" class="button-quiet">Show</button>
+</form>
+{% if already_taken %}<p class="muted">Attendance was already taken this day. Saving again updates it.</p>{% endif %}
+{% if rows %}
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
+  <fieldset>
+    <legend>Tick everyone who was present on {{ day|date:"F j, Y" }}</legend>
+    {% for student, present in rows %}
+      <div class="check">
+        <input type="checkbox" id="present-{{ student.pk }}" name="present" value="{{ student.pk }}"{% if present %} checked{% endif %}>
+        <label for="present-{{ student.pk }}">{{ student }}</label>
+      </div>
+    {% endfor %}
+  </fieldset>
+  <button type="submit">Save attendance</button>
+</form>
+{% else %}<p>No students are in {{ subject.course }} yet.</p>{% endif %}
+{% endblock %}
