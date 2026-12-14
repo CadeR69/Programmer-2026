@@ -1,0 +1,16 @@
+<section class="card" aria-labelledby="at-risk-heading">
+  <h2 id="at-risk-heading">Low attendance</h2>
+  {% if at_risk %}
+    <p>These students are below {{ threshold }}% attendance in a subject.</p>
+    <table>
+      <thead><tr><th scope="col">Student</th><th scope="col">Subject</th><th scope="col">Attendance</th></tr></thead>
+      <tbody>
+        {% for student, row in at_risk %}
+          <tr><td>{{ student }}</td><td>{{ row.subject.name }}</td><td class="warn">{{ row.percent }}% ({{ row.present }} of {{ row.total }})</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No one is below {{ threshold }}% right now.</p>
+  {% endif %}
+</section>

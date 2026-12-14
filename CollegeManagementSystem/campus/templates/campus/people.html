@@ -1,0 +1,32 @@
+{% extends "campus/base.html" %}
+{% block title %}People{% endblock %}
+{% block content %}
+<h1>People</h1>
+<div class="columns">
+  <section class="card" aria-labelledby="teachers-heading">
+    <h2 id="teachers-heading">Teachers</h2>
+    {% if teachers %}
+      <ul>{% for t in teachers %}<li>{{ t }} <span class="muted">({{ t.username }})</span></li>{% endfor %}</ul>
+    {% else %}<p>No teachers yet.</p>{% endif %}
+    <h3>Add a teacher</h3>
+    <form method="post">
+      {% csrf_token %}
+      {{ teacher_form.as_div }}
+      <button type="submit" name="add_teacher">Add teacher</button>
+    </form>
+  </section>
+  <section class="card" aria-labelledby="students-heading">
+    <h2 id="students-heading">Students</h2>
+    {% if students %}
+      <ul>{% for s in students %}<li>{{ s }} <span class="muted">({{ s.course }}{% if s.user.email %} · {{ s.user.email }}{% endif %}{% if s.phone %} · {{ s.phone }}{% endif %})</span></li>{% endfor %}</ul>
+    {% else %}<p>No students yet.</p>{% endif %}
+    <h3>Add a student</h3>
+    <form method="post">
+      {% csrf_token %}
+      {{ student_form.as_div }}
+      <button type="submit" name="add_student">Add student</button>
+    </form>
+  </section>
+</div>
+<p class="muted">To edit or remove someone, use the <a href="{% url 'admin:index' %}">Django admin</a>.</p>
+{% endblock %}

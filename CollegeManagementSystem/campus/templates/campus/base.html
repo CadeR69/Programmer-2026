@@ -1,0 +1,45 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %} · Campus</title>
+  <link rel="stylesheet" href="{% static 'campus/style.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="{% url 'dashboard' %}">Campus</a>
+    {% if user.is_authenticated %}
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+          {% if user.role == "admin" %}
+            <li><a href="{% url 'people' %}">People</a></li>
+            <li><a href="{% url 'courses' %}">Courses</a></li>
+            <li><a href="{% url 'review_leave' %}">Leave</a></li>
+            <li><a href="{% url 'review_feedback' %}">Feedback</a></li>
+          {% else %}
+            <li><a href="{% url 'my_leave' %}">Leave</a></li>
+            <li><a href="{% url 'my_feedback' %}">Feedback</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+      <form class="logout" method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <span>{{ user }} ({{ user.get_role_display }})</span>
+        <button type="submit" class="button-quiet">Log out</button>
+      </form>
+    {% endif %}
+  </header>
+
+  <main id="main" tabindex="-1">
+    {% if messages %}
+      <div role="status">
+        {% for message in messages %}<p class="notice notice-{{ message.tags }}">{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

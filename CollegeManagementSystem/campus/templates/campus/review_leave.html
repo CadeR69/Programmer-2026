@@ -1,0 +1,31 @@
+{% extends "campus/base.html" %}
+{% block title %}Leave requests{% endblock %}
+{% block content %}
+<h1>Leave requests</h1>
+{% if requests %}
+<table>
+  <thead><tr><th scope="col">Who</th><th scope="col">Dates</th><th scope="col">Reason</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+  {% for leave in requests %}
+    <tr>
+      <td>{{ leave.user }} <span class="muted">({{ leave.user.get_role_display }})</span></td>
+      <td>{{ leave.start_date }} to {{ leave.end_date }}</td>
+      <td>{{ leave.reason }}</td>
+      <td>
+        {% if leave.status == "pending" %}
+          <form method="post" class="inline">
+            {% csrf_token %}
+            <input type="hidden" name="leave_id" value="{{ leave.pk }}">
+            <button type="submit" name="decision" value="approved" aria-label="Approve leave for {{ leave.user }}">Approve</button>
+            <button type="submit" name="decision" value="denied" class="button-quiet" aria-label="Deny leave for {{ leave.user }}">Deny</button>
+          </form>
+        {% else %}
+          <span class="badge badge-{{ leave.status }}">{{ leave.get_status_display }}</span>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p>No leave requests yet.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "campus/base.html" %}
+{% block title %}Teacher dashboard{% endblock %}
+{% block content %}
+<h1>Your subjects</h1>
+{% if subjects %}
+<table>
+  <thead><tr><th scope="col">Subject</th><th scope="col">Course</th><th scope="col">Actions</th></tr></thead>
+  <tbody>
+  {% for subject in subjects %}
+    <tr>
+      <td>{{ subject.name }}</td>
+      <td>{{ subject.course }}</td>
+      <td>
+        <a href="{% url 'take_attendance' subject.pk %}">Take attendance<span class="visually-hidden"> for {{ subject.name }}</span></a> ·
+        <a href="{% url 'enter_grades' subject.pk %}">Enter grades<span class="visually-hidden"> for {{ subject.name }}</span></a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p>You haven't been given any subjects yet. Ask an admin to assign you one.</p>{% endif %}
+{% include "campus/_at_risk.html" %}
+{% endblock %}

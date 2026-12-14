@@ -1,0 +1,19 @@
+{% extends "campus/base.html" %}
+{% block title %}Grades · {{ subject.name }}{% endblock %}
+{% block content %}
+<h1>Grades for {{ subject.name }}</h1>
+{% if rows %}
+<form method="post">
+  {% csrf_token %}
+  <p class="muted">Scores are out of 100. Leave a box empty to skip that student.</p>
+  {% for student, score, error in rows %}
+    <div class="field">
+      <label for="score-{{ student.pk }}">{{ student }}</label>
+      <input type="number" min="0" max="100" id="score-{{ student.pk }}" name="score_{{ student.pk }}" value="{{ score }}"{% if error %} aria-invalid="true" aria-describedby="score-{{ student.pk }}-error"{% endif %}>
+      {% if error %}<p class="error" id="score-{{ student.pk }}-error">{{ error }}</p>{% endif %}
+    </div>
+  {% endfor %}
+  <button type="submit">Save grades</button>
+</form>
+{% else %}<p>No students are in {{ subject.course }} yet.</p>{% endif %}
+{% endblock %}

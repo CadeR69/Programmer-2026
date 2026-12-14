@@ -1,0 +1,48 @@
+{% extends "campus/base.html" %}
+{% block title %}Student dashboard{% endblock %}
+{% block content %}
+<h1>Hi, {{ user.first_name|default:user.username }}</h1>
+<p class="muted">{{ profile.course }}</p>
+
+{% if low_subjects %}
+  <div class="alert" role="alert">
+    <h2>Your attendance is low</h2>
+    <p>You're below {{ threshold }}% in:
+      {% for row in low_subjects %}{{ row.subject.name }} ({{ row.percent }}%){% if not forloop.last %}, {% endif %}{% endfor %}.
+      Talk to your teacher if you need help catching up.</p>
+  </div>
+{% endif %}
+
+<ul class="stats">
+  <li><strong>{% if gpa is not None %}{{ gpa|floatformat:2 }}{% else %}–{% endif %}</strong> GPA (4.0 scale)</li>
+</ul>
+
+<div class="columns">
+  <section class="card" aria-labelledby="attendance-heading">
+    <h2 id="attendance-heading">Attendance</h2>
+    <table>
+      <thead><tr><th scope="col">Subject</th><th scope="col">Present</th><th scope="col">Percent</th></tr></thead>
+      <tbody>
+      {% for row in attendance %}
+        <tr>
+          <td>{{ row.subject.name }}</td>
+          <td>{{ row.present }} of {{ row.total }}</td>
+          <td{% if row.low %} class="warn"{% endif %}>{% if row.percent is not None %}{{ row.percent }}%{% if row.low %} (low){% endif %}{% else %}Not taken yet{% endif %}</td>
+        </tr>
+      {% empty %}<tr><td colspan="3">Your course has no subjects yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section class="card" aria-labelledby="grades-heading">
+    <h2 id="grades-heading">Grades</h2>
+    <table>
+      <thead><tr><th scope="col">Subject</th><th scope="col">Credits</th><th scope="col">Score</th><th scope="col">Letter</th></tr></thead>
+      <tbody>
+      {% for grade in grades %}
+        <tr><td>{{ grade.subject.name }}</td><td>{{ grade.subject.credits }}</td><td>{{ grade.score }}</td><td>{{ grade.letter }}</td></tr>
+      {% empty %}<tr><td colspan="4">No grades yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}
