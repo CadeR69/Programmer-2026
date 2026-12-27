@@ -116,7 +116,8 @@ function initProjectViewer() {
     function showPreview() {
         codeBox.hidden = true;
         frame.hidden = false;
-        frame.src = projectUrl;
+        // replace() swaps the page without adding a step to the browser's Back history
+        frame.contentWindow.location.replace(projectUrl);
     }
 
     // Download one file as plain text and show it in the code box
@@ -172,6 +173,6 @@ function initProjectViewer() {
 
     // Fires for the Close button AND the Esc key
     dialog.addEventListener("close", () => {
-        frame.src = "about:blank";
+        frame.contentWindow.location.replace("about:blank");
     });
 }

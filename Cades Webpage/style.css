@@ -166,6 +166,7 @@
 
 /* Project Viewer popup */
 .viewer {
+  margin: auto; /* centers the popup: the * rule below turns off the browser's own centering */
   width: min(1100px, 95vw);
   height: 90vh;
   padding: 0;
@@ -263,10 +264,11 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
+/* The font goes on body, not *, so code keeps the browser's code font */
 body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background: var(--gradient);
   color: #000000;
   min-height: 100vh;
@@ -275,6 +277,11 @@ body {
   align-items: center;
   overflow-x: hidden;
   padding: 20px;
+}
+
+/* Buttons ignore the page font unless told to inherit it */
+button {
+  font-family: inherit;
 }
 
 /* Background gradient blobs to show off glass effect */
@@ -376,7 +383,7 @@ main a:not(.btn) {
   overflow-wrap: anywhere; /* lets the long email address wrap on phones */
 }
 
-/* Every section is a glass panel (each one has the mirror-glass class in Main.html) */
+/* Every section is a glass panel (each one has the mirror-glass class in index.html) */
 main > section {
   padding: 50px 30px;
   border-radius: 20px;
